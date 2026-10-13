@@ -44,67 +44,35 @@ The reframed version of the notebook then adds three null benchmarks and a calib
 
 **One-sentence take.** A pre-specified 15-miRNA panel curated from the recent breast-cancer treatment-resistance literature reproduces the tumour-vs-adjacent-normal signal across two independent Agilent cohorts with external AUC 0.987, modestly above what random 15-miRNA panels achieve (percentile 94.7, p = 0.053), and largely driven by miR-21, miR-210, and the miR-200 family; probabilities require cohort-specific recalibration before any threshold-based use.
 
-## Repository structure
+## Repository contents and reproducibility
 
-```
-mirna_crosscohort/
-├── README.md                              # this file
-├── mirna_crosscohort_reframed.ipynb       # main analysis notebook
-├── requirements.txt                       # pinned dependencies
-├── results/                               # generated on run
-│   ├── GSE45666_metadata.csv
-│   ├── GSE38167_metadata_all.csv
-│   ├── candidate_platform_mapping.csv
-│   ├── GSE45666_literature_features.csv
-│   ├── GSE38167_literature_features.csv
-│   ├── candidate_replication_results.csv
-│   ├── development_oof_predictions.csv
-│   ├── external_GSE38167_predictions.csv
-│   ├── final_model_coefficients.csv
-│   ├── null_random_panels.csv
-│   ├── single_marker_baselines.csv
-│   ├── external_threshold_sweep.csv
-│   ├── results_summary.json
-│   └── results_summary_extended.json
-└── figures/                               # generated on run
-    ├── cross_cohort_effect_replication.png
-    ├── roc_external_validation.png
-    ├── model_coefficients.png
-    ├── null_random_panels.png
-    ├── null_label_permutation.png
-    ├── external_calibration.png
-    └── external_threshold_sweep.png
+The main analysis is available as [**reproducibility-of-a-literature-derived-mirna-pan.ipynb**](reproducibility-of-a-literature-derived-mirna-pan.ipynb). The notebook contains the dataset retrieval, preprocessing, cross-cohort evaluation, null experiments, calibration analysis, and the executed output cells.
+
+```text
+miarn-reproductibility/
+├── README.md
+├── reproducibility-of-a-literature-derived-mirna-pan.ipynb
+└── requirements.txt
 ```
 
-## How to reproduce
+The notebook generates analysis tables and figures when executed; **these generated outputs are not currently committed as separate files**. Open the notebook to inspect the saved analysis outputs.
 
-The notebook was written for Kaggle Notebooks with Internet ON (so GEOparse can pull the two GEO series). It runs unchanged locally as well.
+### Run the analysis
+
+Python 3.10+ recommended. The notebook was developed in a Kaggle environment with internet access for GEO downloads.
 
 ```bash
-git clone https://github.com/<your-username>/mirna-crosscohort-benchmark.git
-cd mirna-crosscohort-benchmark
-python3 -m venv .venv && source .venv/bin/activate
+git clone https://github.com/gravityeffect1/miarn-reproductibility.git
+cd miarn-reproductibility
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute mirna_crosscohort_reframed.ipynb
+jupyter notebook reproducibility-of-a-literature-derived-mirna-pan.ipynb
 ```
 
-Total run time is ~5-10 minutes on a modest machine, dominated by the 1,000 random-panel refits in Section 13 and the GEO downloads in Section 2. If you want to skip the random-panel benchmark for a quick smoke test, set `N_RANDOM_PANELS = 50` in that cell.
+Run all cells in notebook order. GEO download access and library-version changes can affect reproducibility. The notebook also contains an in-notebook GEOparse installation step for Kaggle; it is not necessary if you already installed the requirements locally.
 
-Random seeds are fixed (`SEED = 2026`). Every intermediate table used in a figure is written to `results/` so downstream reproducibility does not depend on re-running the fits.
-
-## Requirements
-
-```
-numpy>=1.26
-pandas>=2.1
-scipy>=1.11
-scikit-learn>=1.4
-matplotlib>=3.8
-GEOparse>=2.0
-jupyter>=1.0
-```
-
-Python 3.10 or later.
+A full clean-environment end-to-end rerun has **not been verified in this repository**; the results below are those reported by the supplied executed notebook.
 
 ## What the null benchmarks are for
 
@@ -150,20 +118,13 @@ Section 16 reports the Brier score, reliability curve, calibration slope and int
 
 ## Citation
 
-If this repository was useful to you, please cite it as:
+Șova, Sara-Mihaela (2026). *Reproducibility of a literature-derived miRNA panel for tumour-vs-normal discrimination in two independent breast-cancer cohorts*. Research notebook and analysis. GitHub: https://github.com/gravityeffect1/miarn-reproductibility
 
-```
-<Author>. Reproducibility of a literature-derived miRNA panel for tumour-vs-normal
-discrimination in two independent breast-cancer cohorts. GitHub, 2026.
-https://github.com/<your-username>/mirna-crosscohort-benchmark
-```
-
-Underlying datasets:
-
-- Chen J. et al. GSE45666. Gene Expression Omnibus.
-- Boissiere-Michot F. et al. GSE38167. Gene Expression Omnibus.
-- Gheorghe A.-S. et al. 2025 review on miRNAs in breast-cancer treatment resistance (see notebook for full reference).
+Underlying public datasets:
+- Chen J. et al., [GSE45666](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45666), NCBI Gene Expression Omnibus.
+- Boissière-Michot F. et al., [GSE38167](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE38167), NCBI Gene Expression Omnibus.
+- The 2025 treatment-resistance miRNA review used to define the candidate panel is referenced in the notebook.
 
 ## License
 
-MIT. See `LICENSE`.
+No software license has yet been added to this repository. Contact the repository owner regarding reuse permissions.
