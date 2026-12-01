@@ -1,0 +1,11 @@
+arm,fold,mode,threshold,inner_auc,params,auc,average_precision,balanced_accuracy,mcc,brier
+literature,0,log_rank,0.6399999999999999,1.0,"{'clf__C': 0.1, 'clf__class_weight': None, 'clf__penalty': 'l1'}",0.9833333333333334,0.9976190476190478,0.95,0.7348469228349533,0.07523880904732133
+literature,1,log_rank,0.07,0.9935897435897436,"{'clf__C': 10, 'clf__class_weight': None, 'clf__penalty': 'l1'}",1.0,1.0000000000000002,1.0,1.0,0.0001263708916941684
+literature,2,log_rank,0.6599999999999999,1.0,"{'clf__C': 1, 'clf__class_weight': None, 'clf__penalty': 'l1'}",1.0,1.0000000000000002,0.925,0.6519202405202649,0.03850698541120427
+literature,3,log_rank,0.3499999999999999,0.9967948717948718,"{'clf__C': 1, 'clf__class_weight': None, 'clf__penalty': 'l2'}",1.0,0.9999999999999998,1.0,1.0,0.005023452499396148
+literature,4,log_rank,0.42999999999999994,1.0,"{'clf__C': 0.01, 'clf__class_weight': None, 'clf__penalty': 'l2'}",0.9824561403508772,0.9973684210526312,0.8070175438596491,0.6140350877192983,0.14571676166546685
+data_driven,0,log_rank,0.4699999999999999,1.0,"{'clf__C': 0.01, 'clf__class_weight': None, 'clf__penalty': 'l2', 'select': SelectKBest(), 'select__k': 5}",1.0,1.0000000000000002,0.975,0.8440971508067066,0.15506148173129763
+data_driven,1,asinh_rank,0.32999999999999996,1.0,"{'clf__C': 0.01, 'clf__class_weight': None, 'clf__penalty': 'l2', 'select': SelectKBest(), 'select__k': 30}",1.0,1.0000000000000002,1.0,1.0,0.09341968893640282
+data_driven,2,log_rank,0.29,1.0,"{'clf__C': 0.01, 'clf__class_weight': None, 'clf__penalty': 'l2', 'select': SelectKBest(), 'select__k': 30}",1.0,1.0000000000000002,0.975,0.8440971508067066,0.12183616170187031
+data_driven,3,log_rank,0.4599999999999999,1.0,"{'clf__C': 0.01, 'clf__class_weight': 'balanced', 'clf__penalty': 'l2', 'select': SelectKBest(), 'select__k': 5}",1.0,0.9999999999999998,1.0,1.0,0.15054002785786383
+data_driven,4,log_rank,0.4599999999999999,1.0,"{'clf__C': 0.01, 'clf__class_weight': None, 'clf__penalty': 'l2', 'select': SelectKBest(), 'select__k': 5}",1.0,0.9999999999999998,0.8333333333333333,0.7958224257542214,0.1371371287541353

@@ -1,0 +1,23 @@
+# Local acquisition and environments
+geo_cache/
+.venv/
+venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+.vscode/
+.idea/
+*.part
+*.joblib
+*.zip
+*.gz
+.DS_Store
+Thumbs.db
+# Scratch diagnostics and optional future experiments
+audit/
+results/robustness/
+figures/robustness/

@@ -1,0 +1,3 @@
+arm,mode,threshold,params,ci_low,ci_high,auc,average_precision,balanced_accuracy,mcc,brier,pairs,paired_concordance,paired_sign_p
+literature,log_rank,0.6699999999999999,"{'clf__C': 0.1, 'clf__class_weight': None, 'clf__penalty': 'l1'}",0.8407277318640956,0.9894598155467721,0.9298737727910239,0.9583795157132425,0.8225806451612903,0.6606304848939062,0.12289295574616536,21,0.9523809523809523,2.09808349609375e-05
+data_driven,log_rank,0.24999999999999994,"{'clf__C': 0.01, 'clf__class_weight': None, 'clf__penalty': 'l2', 'select': SelectKBest(), 'select__k': 30}",0.9999999999999999,1.0,1.0,0.9999999999999998,0.967741935483871,0.9277096319917794,0.14225376674225584,21,1.0,9.5367431640625e-07
